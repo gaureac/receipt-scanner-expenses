@@ -21,21 +21,25 @@
 <main class="wrap">
   <span class="pill">Privacy first</span>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: November 12, 2026</p>
+  <p class="updated">Last updated: November 29, 2026</p>
 
   <p class="lead">Receipt Scanner: Expenses (the “App”) is built to be private by default.
-  Your receipts and expense data are stored on your device. The one server we run receives
-  anonymous statistics about how well text recognition worked, never a receipt. If the App
+  Your receipts and expense data are stored on your device. Our server receives anonymous
+  statistics about how well text recognition worked. From version 1.3.0, Pro subscribers can
+  turn on cloud recognition: it is off until you turn it on, and then our server passes the photo
+  of each new receipt to Google Gemini to read, without keeping it. If the App
   crashes, a technical crash report goes to our crash-reporting provider, again without any
   receipt. We do not use analytics or advertising SDKs, and we never sell your information.</p>
 
   <div class="card">
     <p><strong>The short version.</strong> Receipt images and the details extracted from
-    them stay on your iPhone. Text recognition (OCR) happens on the device. The App only
-    connects to the internet for a few specific purposes described below — currency exchange
-    rates, managing your subscription, recognition statistics and crash reports (both of which
-    you can switch off), and (if you turn it on) backing up to your own private iCloud. None of
-    these send your receipt images or their contents to us.</p>
+    them stay on your iPhone, unless you turn on cloud recognition (Pro, from version 1.3.0).
+    Text recognition (OCR) always happens on the device first. The App only connects to the
+    internet for a few specific purposes described below — currency exchange rates, managing
+    your subscription, recognition statistics and crash reports (both of which you can switch
+    off), (if you turn it on) backing up to your own private iCloud, and (if you turn it on)
+    cloud recognition. Only cloud recognition sends a receipt image: through our server, which
+    does not keep it, to Google Gemini (section 3).</p>
   </div>
 
   <h2>1. Who we are</h2>
@@ -55,16 +59,43 @@
   <p>Because this data lives on your device, you control it. Deleting a receipt in the App,
   or deleting the App, removes the corresponding data from the device.</p>
 
-  <h2>3. Text recognition happens on your device</h2>
+  <h2>3. Text recognition: on your device, and in the cloud only if you turn it on</h2>
   <p>The App reads receipts using Apple’s on-device Vision framework. Receipt images are
-  processed locally to extract text and detect QR codes. Your receipt images and their
-  contents are <strong>not uploaded to us or to any third-party OCR service</strong> in the
-  current version of the App.</p>
+  processed locally to extract text and detect QR codes. Unless you turn on cloud recognition,
+  your receipt images and their contents are <strong>not uploaded to us or to any third-party
+  OCR service</strong>.</p>
+  <p><strong>Cloud recognition (from version 1.3.0).</strong> Pro subscribers can turn it on
+  in <em>Settings → Cloud recognition</em>, after a screen that explains it. It is off until
+  you do, and without Pro the App never makes this request.</p>
+  <ul>
+    <li><strong>What is sent.</strong> The photo of each receipt you scan or import after
+        turning it on (up to 4 pages of a long receipt), and the Apple-signed record of your Pro
+        purchase, so that our server can check that you have Pro. Receipts you saved earlier are
+        never sent, and neither is an e-invoice (XRechnung, ZUGFeRD or Factur-X).</li>
+    <li><strong>Where it goes.</strong> From the App to our own endpoint on Cloudflare, which
+        passes the photo to the Google Gemini API and returns its reading to the App. Your device
+        reads every receipt first; the fields update when Gemini’s reading arrives.</li>
+    <li><strong>What our server keeps.</strong> Not the photo, and not what Gemini read from it.
+        To enforce the monthly limit it keeps, in a database in the European Union, a keyed hash
+        of your purchase’s identifier, the month, and how many receipts were read that month,
+        plus a daily count across all users. Past months are deleted on the 1st of the next
+        month (see section 9).</li>
+    <li><strong>What Google does with it.</strong> Google processes the photo for us under its
+        Data Processing Addendum and does not train its models on it. Google keeps the photo for
+        up to 55 days to check for abuse, and its authorised staff may review it during that
+        time.</li>
+    <li><strong>Limits.</strong> Up to 200 receipts a calendar month per purchase.</li>
+    <li><strong>Age.</strong> Cloud recognition is for people aged 18 or over.</li>
+    <li><strong>Turning it off.</strong> Switch it off in <em>Settings → Cloud recognition</em>,
+        and nothing more is sent. Your choice is stored on the device only, not in backups, so
+        restoring a backup starts with it off.</li>
+  </ul>
 
   <h2>4. No tracking, no ads, no analytics SDK</h2>
   <p>The App contains no analytics SDK, no advertising SDK, and no third-party trackers. We do
   not build advertising profiles, and we do not track you across other apps or websites. Nothing
-  you scan, type or read in the App is sent anywhere.</p>
+  you scan, type or read in the App is sent anywhere, except the receipt photos cloud recognition
+  sends once you turn it on (section 3).</p>
   <p>Two exceptions, stated plainly. That is what Apple’s privacy label calls “Analytics”, and we
   declare both there.</p>
   <ul>
@@ -140,6 +171,13 @@
       <td>Sentry, stored in the EU</td>
     </tr>
     <tr>
+      <td>Cloud recognition (Pro, from version 1.3.0, only after you turn it on)</td>
+      <td>The photo of each new receipt (up to 4 pages) and the Apple-signed record of your Pro
+          purchase. The photo is passed to Google and <strong>not kept by us</strong>; we keep a
+          keyed hash of the purchase and the month’s count, deleted after the month.</td>
+      <td>Our own endpoint on Cloudflare (counts stored in the EU), then the Google Gemini API</td>
+    </tr>
+    <tr>
       <td>Optional iCloud backup (off by default)</td>
       <td>A backup archive of your receipts, saved to <strong>your own</strong> private iCloud
           Drive container. We have no access to it.</td>
@@ -163,9 +201,16 @@
         statistics back to us. See RevenueCat’s Privacy Policy.</li>
     <li><strong>Frankfurter</strong> — public currency exchange-rate
         data. No account or personal data is involved.</li>
-    <li><strong>Cloudflare</strong> — runs the endpoint that receives recognition statistics and
-        stores them in the European Union. We do not store IP addresses or request logs.
+    <li><strong>Cloudflare</strong> — runs our two endpoints: the one that receives recognition
+        statistics and stores them in the European Union, and (from version 1.3.0) the one that
+        passes cloud-recognition photos to Google without storing them and keeps its usage counts
+        in the European Union. We do not store IP addresses or request logs.
         See Cloudflare’s Privacy Policy.</li>
+    <li><strong>Google</strong> (Gemini API) — from version 1.3.0, reads receipt photos when you
+        turn on cloud recognition. Google acts as our processor, does not train its models on the
+        photos, and keeps them for up to 55 days to check for abuse, during which its authorised
+        staff may review them. See Google’s Privacy Policy and the Gemini API Additional Terms
+        of Service.</li>
     <li><strong>Sentry</strong> (Functional Software, Inc.) — receives crash reports and stores
         them in the European Union. It is set not to store IP addresses, and the App tells it
         not to derive a location from the connection. See Sentry’s Privacy Policy.</li>
@@ -176,7 +221,7 @@
   <h2>7. Device permissions</h2>
   <ul>
     <li><strong>Camera</strong> — to photograph paper receipts. Images are processed on the
-        device.</li>
+        device, and also by Google Gemini if you turn on cloud recognition (section 3).</li>
     <li><strong>Photo Library</strong> — only to import receipt images you choose. The App does
         not scan your library in the background.</li>
   </ul>
@@ -198,6 +243,10 @@
     <li><strong>Recognition statistics</strong> are kept for 12 months and then deleted
         automatically. They hold no identifier, so we cannot find or delete the entries from one
         device; switching the setting off stops new ones.</li>
+    <li><strong>Cloud recognition</strong> (if you turned it on): Google keeps a photo for up to
+        55 days. Our server keeps no photo; the keyed hash of your purchase and the month’s count
+        are deleted on the 1st of the next month, and our database provider can restore deleted
+        rows from its backups for 30 more days, after which they are gone.</li>
     <li><strong>Crash reports</strong> are kept by Sentry for up to 90 days and then deleted
         automatically. They hold no identifier, so we cannot find or delete the reports from one
         device; switching the setting off stops new ones.</li>
@@ -205,7 +254,8 @@
 
   <h2>10. Children</h2>
   <p>The App is intended for general audiences and is not directed to children under 13 (or the
-  minimum age required in your country). We do not knowingly collect personal data from children.</p>
+  minimum age required in your country). We do not knowingly collect personal data from children.
+  Cloud recognition is for people aged 18 or over.</p>
 
   <h2>11. Your rights</h2>
   <p>Depending on where you live (for example, under the EU/UK GDPR or the CCPA), you may have
@@ -217,7 +267,9 @@
 
   <h2>12. International users</h2>
   <p>Where the limited processing described above occurs (for example, purchase validation), it
-  may take place on servers operated by our providers in other countries. Those providers commit
+  may take place on servers operated by our providers in other countries. If you turn on cloud
+  recognition, Google processes the receipt photo on its servers, which may be outside your
+  country; our usage counts for it are stored in the European Union. Those providers commit
   to appropriate safeguards under their own policies.</p>
 
   <h2>13. Changes to this policy</h2>
