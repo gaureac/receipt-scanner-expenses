@@ -1,13 +1,13 @@
 {
   "_readme": "Read by the iOS app once a day (AppUpdateService). Bump latestVersion on every App Store release, or the in-app 'Update available' row never appears. Everything else stays untouched unless a release turns out to be broken: set minimumSupportedVersion above it, or required:true, and every affected build starts asking to update. Unknown fields are ignored by the app, so this note is safe to keep.",
-  "latestVersion": "1.2.1",
+  "latestVersion": "1.3.0",
   "minimumSupportedVersion": "1.0.0",
   "required": false,
   "releaseNotes": {
-    "en": "• Creating a PDF report with Attach receipts on no longer crashes when there are many photos\n• Attached receipt photos now go into the PDF at print quality, so the file is many times smaller",
-    "de": "• Ein PDF-Bericht mit „Belege anhängen“ stürzt bei vielen Fotos nicht mehr ab\n• Angehängte Belegfotos kommen in Druckqualität in die PDF, die Datei ist dadurch um ein Vielfaches kleiner",
-    "it": "• Un report PDF con Allega gli scontrini attivo non si chiude più quando le foto sono tante\n• Le foto degli scontrini allegati entrano nel PDF in qualità di stampa, così il file è molte volte più leggero",
-    "fr": "• Un rapport PDF avec Joindre les reçus activé ne plante plus quand il y a beaucoup de photos\n• Les photos des reçus joints entrent dans le PDF en qualité d'impression, le fichier est donc bien plus léger",
-    "es": "• Un informe PDF con Adjuntar los recibos activado ya no se cierra cuando hay muchas fotos\n• Las fotos de los recibos adjuntos entran en el PDF con calidad de impresión, así que el archivo pesa mucho menos"
+    "en": "• New for Pro: cloud recognition. Turn it on in Settings and Google Gemini reads the photo of each receipt you scan, so merchant, total, tax and currency come out right more often. Your iPhone still reads every receipt first. Up to 200 receipts a month\n• Plus bug fixes",
+    "de": "• Neu mit Pro: Cloud-Erkennung. Schalte sie in den Einstellungen ein, und Google Gemini liest das Foto jedes Belegs, den du scannst – so stimmen Händler, Summe, Steuer und Währung öfter. Dein iPhone liest jeden Beleg weiterhin zuerst selbst. Bis zu 200 Belege pro Monat\n• PDF-Berichte jetzt im A4-Format\n• Dazu Fehlerbehebungen",
+    "it": "• Novità per Pro: riconoscimento cloud. Attivalo in Impostazioni e Google Gemini legge la foto di ogni scontrino che scansioni, così negozio, totale, IVA e valuta risultano corretti più spesso. Il tuo iPhone legge comunque prima ogni scontrino. Fino a 200 scontrini al mese\n• I report PDF ora sono in formato A4\n• E correzioni di bug",
+    "fr": "• Nouveau avec Pro : la reconnaissance cloud. Activez-la dans Réglages et Google Gemini lit la photo de chaque reçu que vous scannez : commerçant, total, TVA et devise sont plus souvent justes. Votre iPhone lit toujours chaque reçu en premier. Jusqu'à 200 reçus par mois\n• Les rapports PDF sont désormais au format A4\n• Et des corrections de bugs",
+    "es": "• Novedad para Pro: reconocimiento en la nube. Actívalo en Ajustes y Google Gemini lee la foto de cada recibo que escanees, así comercio, total, IVA y moneda salen bien más a menudo. Tu iPhone sigue leyendo primero cada recibo. Hasta 200 recibos al mes\n• Los informes PDF ahora tienen tamaño A4\n• Y corrección de errores"
   }
 }
