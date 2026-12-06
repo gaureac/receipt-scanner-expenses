@@ -1,13 +1,13 @@
 {
   "_readme": "Read by the iOS app once a day (AppUpdateService). Bump latestVersion on every App Store release, or the in-app 'Update available' row never appears. Everything else stays untouched unless a release turns out to be broken: set minimumSupportedVersion above it, or required:true, and every affected build starts asking to update. Unknown fields are ignored by the app, so this note is safe to keep.",
-  "latestVersion": "1.3.0",
+  "latestVersion": "1.3.1",
   "minimumSupportedVersion": "1.0.0",
   "required": false,
   "releaseNotes": {
-    "en": "• New for Pro: cloud recognition. Turn it on in Settings and Google Gemini reads the photo of each receipt you scan, so merchant, total, tax and currency come out right more often. Your iPhone still reads every receipt first. Up to 200 receipts a month\n• Plus bug fixes",
-    "de": "• Neu mit Pro: Cloud-Erkennung. Schalte sie in den Einstellungen ein, und Google Gemini liest das Foto jedes Belegs, den du scannst – so stimmen Händler, Summe, Steuer und Währung öfter. Dein iPhone liest jeden Beleg weiterhin zuerst selbst. Bis zu 200 Belege pro Monat\n• PDF-Berichte jetzt im A4-Format\n• Dazu Fehlerbehebungen",
-    "it": "• Novità per Pro: riconoscimento cloud. Attivalo in Impostazioni e Google Gemini legge la foto di ogni scontrino che scansioni, così negozio, totale, IVA e valuta risultano corretti più spesso. Il tuo iPhone legge comunque prima ogni scontrino. Fino a 200 scontrini al mese\n• I report PDF ora sono in formato A4\n• E correzioni di bug",
-    "fr": "• Nouveau avec Pro : la reconnaissance cloud. Activez-la dans Réglages et Google Gemini lit la photo de chaque reçu que vous scannez : commerçant, total, TVA et devise sont plus souvent justes. Votre iPhone lit toujours chaque reçu en premier. Jusqu'à 200 reçus par mois\n• Les rapports PDF sont désormais au format A4\n• Et des corrections de bugs",
-    "es": "• Novedad para Pro: reconocimiento en la nube. Actívalo en Ajustes y Google Gemini lee la foto de cada recibo que escanees, así comercio, total, IVA y moneda salen bien más a menudo. Tu iPhone sigue leyendo primero cada recibo. Hasta 200 recibos al mes\n• Los informes PDF ahora tienen tamaño A4\n• Y corrección de errores"
+    "en": "• Creating a PDF report with many attached photos no longer freezes the app\n• Preview, Share and Save show a spinner while the report is made, and Cancel stops it",
+    "de": "• Beim Erstellen eines PDF-Berichts mit vielen angehängten Fotos friert die App nicht mehr ein\n• Vorschau, Teilen und Speichern zeigen ein Ladesymbol, während der Bericht entsteht, und Abbrechen stoppt ihn",
+    "it": "• Creare un report PDF con molte foto allegate non blocca più l'app\n• Anteprima, Condividi e Salva mostrano un indicatore mentre il report viene creato, e Annulla lo interrompe",
+    "fr": "• Créer un rapport PDF avec beaucoup de photos jointes ne fige plus l'app\n• Aperçu, Partager et Enregistrer affichent un indicateur pendant la création du rapport, et Annuler l'arrête",
+    "es": "• Crear un informe PDF con muchas fotos adjuntas ya no bloquea la app\n• Vista previa, Compartir y Guardar muestran un indicador mientras se crea el informe, y Cancelar lo detiene"
   }
 }
